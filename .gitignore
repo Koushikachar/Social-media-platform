@@ -37,3 +37,9 @@ yarn-error.log*
 next-env.d.ts
 
 /lib/generated/prisma
+
+ignorePatterns: [
+  "lib/generated/**",
+  "node_modules/**",
+],
+c
