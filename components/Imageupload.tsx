@@ -2,6 +2,7 @@
 
 import { UploadDropzone } from "@/lib/uploadthing";
 import { XIcon } from "lucide-react";
+import Image from "next/image";
 
 interface ImageUploadProps {
   onChange: (url: string) => void;
@@ -13,10 +14,12 @@ function ImageUpload({ endpoint, onChange, value }: ImageUploadProps) {
   if (value) {
     return (
       <div className="relative w-40 h-40">
-        <img
+        <Image
           src={value}
           alt="Uploaded Image"
           className="rounded-md object-cover"
+          height={100}
+          width={200}
         />
         <button
           onClick={() => onChange("")}
