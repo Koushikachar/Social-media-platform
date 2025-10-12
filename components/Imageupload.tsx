@@ -1,6 +1,7 @@
 "use client";
 
 import { UploadDropzone } from "@/lib/uploadthing";
+import { Image } from "@radix-ui/react-avatar";
 import { XIcon } from "lucide-react";
 
 interface ImageUploadProps {
@@ -13,7 +14,7 @@ function ImageUpload({ endpoint, onChange, value }: ImageUploadProps) {
   if (value) {
     return (
       <div className="relative size-40">
-        <img
+        <Image
           src={value}
           alt="Upload"
           className="rounded-md size-40 object-cover"

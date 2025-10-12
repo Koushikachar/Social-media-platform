@@ -1,5 +1,3 @@
-import { error } from "console";
-
 interface Task {
   id: number;
   title: string;
@@ -33,6 +31,7 @@ export async function POST(request: Request) {
     tasks.push(newTask);
     return Response.json(newTask, { status: 201 });
   } catch (error) {
+    console.error(error);
     return Response.json({ error: "Invalid request body" }, { status: 400 });
   }
 }
@@ -54,6 +53,7 @@ export async function DELETE(request: Request) {
     tasks = tasks.filter((task) => task.id !== id);
     return Response.json({ message: "Task deleted" });
   } catch (error) {
+    console.error(error);
     return Response.json({ error: "Invalid request" }, { status: 400 });
   }
 }

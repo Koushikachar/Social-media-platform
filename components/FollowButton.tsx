@@ -16,6 +16,7 @@ function FollowButton({ userId }: { userId: string }) {
       await toggleFollow(userId);
       toast.success("User followed successfully");
     } catch (error) {
+      console.error(error);
       toast.error("Error following user");
     } finally {
       setIsLoading(false);

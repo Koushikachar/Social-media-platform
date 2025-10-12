@@ -18,7 +18,7 @@ export default function NotFound() {
                 User not found
               </h1>
               <p className="text-muted-foreground">
-                The user you're looking for doesn't exist.
+                The user you&amp;apos;re looking for doesn&amp;apos;t exist.
               </p>
             </div>
 
