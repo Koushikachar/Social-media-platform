@@ -7,25 +7,47 @@ import {
   isFollowing,
 } from "@/app/actions/profile.action";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { username: string };
-}) {
-  const user = await getProfileByUsername(params.username);
-  if (!user) return;
+// Define the props interface
+interface ProfilePageProps {
+  params: Promise<{ username: string }>;
+}
+
+// Generate metadata using Promise
+export async function generateMetadata({ params }: ProfilePageProps) {
+  // Await the params Promise
+  const { username } = await params;
+
+  // Fetch user data
+  const user = await getProfileByUsername(username);
+
+  if (!user)
+    return {
+      title: "User Not Found",
+      description: "The requested user profile could not be found.",
+    };
 
   return {
     title: `${user.name ?? user.username}`,
     description: user.bio || `Check out ${user.username}'s profile.`,
+    openGraph: {
+      title: `${user.name ?? user.username}`,
+      description: user.bio || `Check out ${user.username}'s profile.`,
+    },
   };
 }
 
-async function ProfilePageServer({ params }: { params: { username: string } }) {
-  const user = await getProfileByUsername(params.username);
+// Main page component using Promise
+async function ProfilePageServer({ params }: ProfilePageProps) {
+  // Await the params Promise
+  const { username } = await params;
 
+  // Fetch user data
+  const user = await getProfileByUsername(username);
+
+  // Handle not found case
   if (!user) notFound();
 
+  // Fetch all data in parallel using Promise.all
   const [posts, likedPosts, isCurrentUserFollowing] = await Promise.all([
     getUserPosts(user.id),
     getUserLikedPosts(user.id),
@@ -41,4 +63,5 @@ async function ProfilePageServer({ params }: { params: { username: string } }) {
     />
   );
 }
+
 export default ProfilePageServer;
